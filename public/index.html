@@ -65,7 +65,19 @@
   function o3d(id){const b=all.find(x=>x.id==id);document.getElementById('t3d').innerText=b.titre;document.getElementById('m3d').style.display='flex';const sc={};b.scenes3D.forEach(s=>sc[s.id]={title:s.nom,type:'equirectangular',panorama:s.panorama,hotSpots:s.hotspots});document.getElementById('tabs').innerHTML=b.scenes3D.map(s=>`<button onclick="v.loadScene('${s.id}')">&#128205; ${s.nom}</button>`).join('');if(v)v.destroy();v=pannellum.viewer('pano',{default:{firstScene:b.scenes3D[0].id,autoLoad:true},scenes:sc})}
   function ob(id){cur=all.find(x=>x.id==id);document.getElementById('bt').innerText=cur.titre;document.getElementById('nn').style.display=cur.type=='location'?'block':'none';calc();document.getElementById('mb').style.display='flex'}
   function calc(){const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com=Math.round(tot*(cur.commissionPct/100));document.getElementById('recap').innerHTML=cur.type=='location'?`Total : ${tot} &euro;<br>&#9989; Acompte s&eacute;curis&eacute; (${cur.commissionPct}%) : <b>${com} &euro;</b><br>Solde sur place : ${tot-com} &euro;`:`Prix : ${tot.toLocaleString()} &euro;<br>&#128196; Commission s&eacute;curis&eacute;e (${cur.commissionPct}%) : <b>${com.toLocaleString()} &euro;</b>`}
-  async function sub(e){e.preventDefault();const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com=Math.round(tot*(cur.commissionPct/100));await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bienId:cur.id,bienTitre:cur.titre,type:cur.type,clientNom:document.getElementById('cn').value,clientTel:document.getElementById('ct').value,datesOuBudget:n+' nuits',montantTotal:tot,commissionSecurisee:com})});alert('Demande enregistrÃ©e ! Commission sÃ©curisÃ©e : '+com+' â‚¬');cm('mb')}
+  async function sub(e){
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.innerText = 'Redirection paiement sécurisé...';
+    btn.disabled = true;
+    const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com=Math.round(tot*(cur.commissionPct/100));
+    const r = await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bienId:cur.id,bienTitre:cur.titre,type:cur.type,clientNom:document.getElementById('cn').value,clientTel:document.getElementById('ct').value,datesOuBudget:cur.type=='location'?n+' nuits':'Achat FAI',montantTotal:tot,commissionSecurisee:com})});
+    const data = await r.json();
+    if(data.checkoutUrl){ window.location.href = data.checkoutUrl; return; }
+    alert('Demande enregistrée !');
+    btn.disabled = false;
+    cm('mb');
+  }
   function cm(id){document.getElementById(id).style.display='none'}
   load();
 </script><div id="mp" class="modal" style="align-items:flex-start;padding-top:35px;">
@@ -127,7 +139,7 @@
     e.target.reset();
     document.getElementById("ppa").style.display = "none";
     cm("mp");
-    alert("Merci ! Votre bien est enregistré. Notre équipe vous contactera sur WhatsApp pour les photos/visite 3D.");
+    alert("Félicitations ! Votre bien est maintenant en ligne sur Dar3D Maroc."); load();
   }
 </script>
 
@@ -173,5 +185,34 @@
     <p>Vous disposez d'un droit d'acc&egrave;s, de rectification et de suppression de vos donn&eacute;es personnelles &agrave; tout moment en contactant le responsable de traitement &agrave; l'adresse : <b>[Votre Email]</b>.</p>
   </div>
 </div>
+
+
+<div id="munlock" class="modal">
+  <div class="mc" style="max-width:500px;text-align:center;">
+    <span class="close" onclick="cm('munlock')">&times;</span>
+    <div style="font-size:2.5rem;">✅</div>
+    <h2 style="color:#0f766e;margin:8px 0;">Paiement Confirm&eacute; !</h2>
+    <p style="color:#475569;">Votre acompte est s&eacute;curis&eacute;. Voici les coordonn&eacute;es directes du propri&eacute;taire pour finaliser :</p>
+    <div id="unlockInfo" style="background:#ecfdf5;border:2px solid #0f766e;padding:16px;border-radius:10px;font-weight:700;color:#0f172a;margin:15px 0;font-size:1rem;"></div>
+    <p style="font-size:.8rem;color:#64748b;">Pensez &agrave; noter ou faire une capture d'&eacute;cran de ces informations.</p>
+    <button class="btn bbook" onclick="cm('munlock')">Fermer</button>
+  </div>
+</div>
+<script>
+  (async function checkStripeReturn(){
+    const params = new URLSearchParams(window.location.search);
+    const sid = params.get('session_id');
+    const lead = params.get('lead');
+    if(sid && lead){
+      const res = await fetch('/api/unlock?session_id=' + encodeURIComponent(sid) + '&lead=' + encodeURIComponent(lead));
+      const info = await res.json();
+      if(info.unlocked){
+        document.getElementById('unlockInfo').innerHTML = '<div style="color:#0f766e;margin-bottom:6px;">' + info.bienTitre + '</div>' + info.proprioSecret;
+        document.getElementById('munlock').style.display = 'flex';
+        window.history.replaceState({}, document.title, '/');
+      }
+    }
+  })();
+</script>
 
 </body></html>
