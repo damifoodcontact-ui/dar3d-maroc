@@ -1,0 +1,28 @@
+Politique de Confidentialité (RGPD) — DamiFood
+
+Dernière mise à jour : 12 novembre 2026
+
+1. Responsable du traitement
+Les données personnelles sont collectées et traitées par Bendouina Lahcen, entrepreneur individuel domicilié à Noyelles-Godault (62950), France (Contact : damifood.contact@gmail.com).
+
+2. Données collectées et finalités
+- Pour les clients finaux :
+  * Position géographique : collectée temporairement (uniquement si vous choisissez de la partager) afin de calculer la distance et afficher les restaurants proches. Cette position n'est pas conservée après la recherche.
+  * Données de commande : votre numéro WhatsApp, le nom associé à votre profil et le détail de vos commandes sont enregistrés afin de transmettre votre commande au restaurant concerné, assurer son suivi et permettre au restaurateur de gérer son activité.
+- Pour les gérants de restaurants :
+  * Nous collectons votre nom, votre numéro WhatsApp professionnel, le nom et l'adresse de votre établissement, votre numéro SIRET et vos données de facturation afin de créer votre accès au Dashboard DamiFood, générer vos QR codes, suivre votre chiffre d'affaires et gérer votre abonnement.
+
+3. Destinataires, sous-traitants et transferts
+Vos données ne sont jamais vendues ni louées. Elles sont accessibles uniquement au restaurant concerné (pour les commandes clients) et à nos sous-traitants techniques strictement nécessaires au fonctionnement du service :
+- MongoDB Atlas (hébergement sécurisé de la base de données)
+- Render Services, Inc. (hébergement du serveur applicatif)
+- Meta Platforms (API officielle WhatsApp Business pour l'acheminement des messages)
+- Stripe (traitement sécurisé des paiements par carte bancaire, le cas échéant)
+
+4. Durée de conservation
+- Données des gérants : conservées pendant toute la durée de l'abonnement, puis archivées pendant 3 ans à des fins de preuve commerciale (et 10 ans pour les pièces comptables et factures conformément aux obligations légales).
+- Données des commandes clients : conservées pendant 12 mois à compter de la commande, puis supprimées ou anonymisées.
+
+5. Vos droits (Accès, rectification, suppression)
+Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition au traitement de vos données personnelles.
+Vous pouvez exercer ces droits à tout moment en envoyant un e-mail à : damifood.contact@gmail.com. Vous disposez également du droit d'introduire une réclamation auprès de la CNIL (www.cnil.fr).

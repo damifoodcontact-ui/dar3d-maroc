@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dar3D Maroc</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <style>
+    :root { --p: #0f766e; --d: #111827; --a: #d97706; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: var(--d); }
+    header { background: var(--d); color: #fff; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: 800; }
+    .logo span { color: #2dd4bf; }
+    .badge { background: rgba(45,212,191,0.15); color: #2dd4bf; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; }
+    .hero { background: linear-gradient(135deg, #0f766e, #115e59); color: #fff; padding: 45px 5%; text-align: center; }
+    .hero h1 { margin: 0 0 10px; font-size: 2rem; }
+    .box { background: #fff; max-width: 750px; margin: 22px auto 0; padding: 16px; border-radius: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    .box select, .box button { padding: 12px 16px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.95rem; }
+    .box button { background: var(--a); color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    .container { max-width: 1120px; margin: 35px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+    .top { background: #1e293b; color: #fff; padding: 20px; }
+    .tag { background: var(--a); padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .tag.vente { background: #2563eb; }
+    .body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .price { font-size: 1.5rem; font-weight: 800; color: var(--p); margin: 10px 0; }
+    .lock { background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 14px; border-left: 3px solid var(--p); color: #475569; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 8px; color: #fff; font-size: 0.95rem; }
+    .b3d { background: var(--d); }
+    .bbook { background: var(--p); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 99; align-items: center; justify-content: center; padding: 15px; }
+    .mc { background: #fff; width: 100%; max-width: 880px; border-radius: 14px; padding: 22px; position: relative; }
+    .close { position: absolute; right: 18px; top: 12px; font-size: 1.6rem; cursor: pointer; font-weight: bold; }
+    #pano { width: 100%; height: 420px; border-radius: 10px; margin-top: 12px; }
+    .tabs button { margin: 8px 6px 0 0; padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; background: #f8fafc; font-weight: 600; }
+    input { width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .recap { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 14px; border-radius: 8px; margin: 12px 0; }
+  </style>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+  <div class="logo">Dar<span>3D</span> Maroc</div>
+  <div class="badge">&#128737; Biens v&eacute;rifi&eacute;s en 3D &bull; Z&eacute;ro arnaque</div>
+</header>
+<section class="hero">
+  <h1>Visitez votre logement au Maroc en 3D avant de r&eacute;server</h1>
+  <p>Villas, riads et appartements titr&eacute;s avec visite guid&eacute;e 360&deg; et commission s&eacute;curis&eacute;e.</p>
+  <div class="box">
+    <select id="ft"><option value="all">Location &amp; Achat</option><option value="location">Location Vacances</option><option value="vente">Achat Immobilier</option></select>
+    <select id="fv"><option value="all">Toutes les villes</option><option value="Marrakech">Marrakech</option><option value="Tanger">Tanger</option></select>
+    <button onclick="filtre()">Trouver mon bien</button>
+  </div>
+</section>
+<div class="container"><div id="grid" class="grid"></div></div>
+<div id="m3d" class="modal"><div class="mc"><span class="close" onclick="cm('m3d')">&times;</span><h2 id="t3d" style="margin:0">Visite 3D</h2><div id="tabs" class="tabs"></div><div id="pano"></div></div></div>
+<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone WhatsApp"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><button class="btn bbook">Valider &amp; Bloquer</button></form></div></div>
+<script>
+  let all=[],cur=null,v=null;
+  async function load(){const r=await fetch('/api/biens');all=await r.json();show(all)}
+  function show(l){document.getElementById('grid').innerHTML=l.map(b=>`<div class="card"><div class="top"><span class="tag ${b.type}">${b.type}</span><h3 style="margin:10px 0 4px">${b.titre}</h3><small>&#128205; ${b.ville} &bull; ${b.surface} &bull; ${b.chambres} ch.</small></div><div class="body"><div><div class="price">${b.prix.toLocaleString()} &euro; <small style="font-size:.85rem;font-weight:400">${b.unite}</small></div><p style="font-size:.9rem;color:#475569">${b.description}</p><div class="lock">&#128274; Coordonn&eacute;es propri&eacute;taire prot&eacute;g&eacute;es jusqu'&agrave; r&eacute;servation.</div></div><div><button class="btn b3d" onclick="o3d('${b.id}')">&#129405; Visite Guid&eacute;e 3D</button><button class="btn bbook" onclick="ob('${b.id}')">&#128197; R&eacute;server / Bon de visite</button></div></div></div>`).join('')}
+  function filtre(){const t=document.getElementById('ft').value,vi=document.getElementById('fv').value;show(all.filter(b=>(t=='all'||b.type==t)&&(vi=='all'||b.ville==vi)))}
+  function o3d(id){const b=all.find(x=>x.id==id);document.getElementById('t3d').innerText=b.titre;document.getElementById('m3d').style.display='flex';const sc={};b.scenes3D.forEach(s=>sc[s.id]={title:s.nom,type:'equirectangular',panorama:s.panorama,hotSpots:s.hotspots});document.getElementById('tabs').innerHTML=b.scenes3D.map(s=>`<button onclick="v.loadScene('${s.id}')">&#128205; ${s.nom}</button>`).join('');if(v)v.destroy();v=pannellum.viewer('pano',{default:{firstScene:b.scenes3D[0].id,autoLoad:true},scenes:sc})}
+  function ob(id){cur=all.find(x=>x.id==id);document.getElementById('bt').innerText=cur.titre;document.getElementById('nn').style.display=cur.type=='location'?'block':'none';calc();document.getElementById('mb').style.display='flex'}
+  function calc(){const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com=Math.round(tot*(cur.commissionPct/100));document.getElementById('recap').innerHTML=cur.type=='location'?`Total : ${tot} &euro;<br>&#9989; Acompte s&eacute;curis&eacute; (${cur.commissionPct}%) : <b>${com} &euro;</b><br>Solde sur place : ${tot-com} &euro;`:`Prix : ${tot.toLocaleString()} &euro;<br>&#128196; Commission s&eacute;curis&eacute;e (${cur.commissionPct}%) : <b>${com.toLocaleString()} &euro;</b>`}
+  async function sub(e){e.preventDefault();const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com=Math.round(tot*(cur.commissionPct/100));await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bienId:cur.id,bienTitre:cur.titre,type:cur.type,clientNom:document.getElementById('cn').value,clientTel:document.getElementById('ct').value,datesOuBudget:n+' nuits',montantTotal:tot,commissionSecurisee:com})});alert('Demande enregistrÃ©e ! Commission sÃ©curisÃ©e : '+com+' â‚¬');cm('mb')}
+  function cm(id){document.getElementById(id).style.display='none'}
+  load();
+</script></body></html>

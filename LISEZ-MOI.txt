@@ -1,0 +1,61 @@
+INSTALLATION — Patch complet pour Recharge Voisins
+======================================================
+
+CE QUE CE PATCH CORRIGE
+------------------------
+1. ⚠️ CORRECTION MAJEURE : les 3 bornes fictives codées en dur
+   ("Borne Auchan", "Borne Lidl", "Borne Renault" à des coordonnées
+   fixes) sont remplacées par de VRAIES bornes de recharge, récupérées
+   en temps réel via Open Charge Map (base de données collaborative
+   et gratuite, la référence pour les bornes électriques en Europe).
+
+2. Attribution obligatoire "Données © Open Charge Map contributors"
+   ajoutée dans chaque résultat (licence ODbL, comme OpenStreetMap).
+
+3. Étiquetage "🤖 Description générée par IA" sur chaque description
+   (obligation de l'article 50 de l'AI Act européen).
+
+4. Avertissement "vérifiez la disponibilité réelle avant de vous
+   déplacer" — les bornes existent réellement mais leur disponibilité
+   en temps réel (occupée/libre/hors service) n'est pas garantie par
+   cette API gratuite.
+
+5. Commande /confidentialite (transparence RGPD), cohérente avec les
+   deux autres bots — ce bot ne stocke déjà quasiment rien de
+   persistant, donc c'est la notice la plus courte des trois.
+
+1. DÉCOMPRESSER
+----------------
+    Expand-Archive -Path "$env:USERPROFILE\Downloads\recharge-conformite.zip" -DestinationPath "." -Force
+
+2. (OPTIONNEL MAIS RECOMMANDÉ) OBTENIR UNE CLÉ OPEN CHARGE MAP
+------------------------------------------------------------------
+Le bot fonctionne SANS clé pour un usage léger, mais si vous voulez
+éviter d'être limité plus tard :
+  a) Créez un compte gratuit sur https://openchargemap.org/site/loginprovider
+  b) Récupérez votre clé API dans votre profil
+  c) Ajoutez cette ligne dans votre fichier .env :
+
+     OCM_API_KEY=votre_cle_ici
+
+Si vous ne faites pas cette étape, le bot fonctionne quand même —
+juste avec des limites de requêtes plus basses.
+
+3. RELANCER
+-----------
+    node index.js
+
+4. VÉRIFIER SUR TELEGRAM
+--------------------------
+- Envoyez votre position ou une ville sur Recharge Voisins
+- Vous devriez voir des VRAIES bornes proches de vous (pas Béthune/Lens
+  comme avant, sauf si vous y êtes réellement), avec l'attribution
+  Open Charge Map et l'étiquette IA sur chaque description
+- Tapez /confidentialite pour vérifier la notice RGPD
+
+NOTE
+----
+S'il n'y a aucune borne enregistrée sur Open Charge Map près de vous
+(zones rurales, ou pays avec peu de contributeurs), le bot l'indiquera
+clairement au lieu d'inventer des résultats — c'est le comportement
+normal et souhaité.

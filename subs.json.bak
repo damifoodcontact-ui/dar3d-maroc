@@ -1,0 +1,5 @@
+﻿{
+  "_comment": "TRUE=payé, FALSE=bloqué. Avant société laisse tout TRUE",
+  "DEMO": true,
+  "ZEN_98": true
+}

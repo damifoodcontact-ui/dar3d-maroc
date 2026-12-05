@@ -1,0 +1,88 @@
+{
+  "seq": 0,
+  "leads": [],
+  "biens": [
+    {
+      "id": "MAR-101",
+      "titre": "Villa Palmeraie avec Piscine Privée",
+      "type": "location",
+      "ville": "Marrakech",
+      "prix": 180,
+      "unite": "/ nuit",
+      "commissionPct": 15,
+      "surface": "280 m²",
+      "chambres": 4,
+      "description": "Villa contemporaine sans vis-à-vis, piscine chauffée, jardin arboré et personnel de maison inclus.",
+      "scenes3D": [
+        {
+          "id": "salon",
+          "nom": "Grand Salon",
+          "panorama": "https://pannellum.org/images/alma.jpg",
+          "hotspots": [
+            {
+              "pitch": -5,
+              "yaw": 120,
+              "type": "scene",
+              "text": "Terrasse",
+              "sceneId": "terrasse"
+            }
+          ]
+        },
+        {
+          "id": "terrasse",
+          "nom": "Terrasse & Jardin",
+          "panorama": "https://pannellum.org/images/bma-1.jpg",
+          "hotspots": [
+            {
+              "pitch": -5,
+              "yaw": -60,
+              "type": "scene",
+              "text": "Salon",
+              "sceneId": "salon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MAR-204",
+      "titre": "Appartement Standing Vue Mer",
+      "type": "vente",
+      "ville": "Tanger",
+      "prix": 215000,
+      "unite": "FAI",
+      "commissionPct": 3,
+      "surface": "135 m²",
+      "chambres": 3,
+      "description": "Appartement neuf titré face à la mer, résidence fermée sécurisée.",
+      "scenes3D": [
+        {
+          "id": "sejour",
+          "nom": "Séjour Vue Mer",
+          "panorama": "https://pannellum.org/images/cerro-toco-0.jpg",
+          "hotspots": []
+        }
+      ]
+    },
+    {
+      "id": "MAR-309",
+      "titre": "Riad Authentique avec Patio",
+      "type": "location",
+      "ville": "Marrakech",
+      "prix": 110,
+      "unite": "/ nuit",
+      "commissionPct": 15,
+      "surface": "160 m²",
+      "chambres": 3,
+      "description": "Riad rénové avec bassin patio et rooftop privé.",
+      "scenes3D": [
+        {
+          "id": "patio",
+          "nom": "Patio Central",
+          "panorama": "https://pannellum.org/images/from-tree.jpg",
+          "hotspots": []
+        }
+      ]
+    }
+  ]
+}
