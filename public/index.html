@@ -56,7 +56,7 @@
 </section>
 <div class="container"><div id="grid" class="grid"></div></div>
 <div id="m3d" class="modal"><div class="mc"><span class="close" onclick="cm('m3d')">&times;</span><h2 id="t3d" style="margin:0">Visite 3D</h2><div id="tabs" class="tabs"></div><div id="pano"></div></div></div>
-<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone WhatsApp"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><button class="btn bbook">Valider &amp; Bloquer</button></form></div></div>
+<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone WhatsApp"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><label style="font-size:.8rem;color:#475569;display:block;margin:8px 0;"><input type="checkbox" required style="width:auto;"> J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">CGU</a> et la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">Politique RGPD</a>.</label><button class="btn bbook">Valider &amp; Bloquer</button></form></div></div>
 <script>
   let all=[],cur=null,v=null;
   async function load(){const r=await fetch('/api/biens');all=await r.json();show(all)}
@@ -97,7 +97,7 @@
       <input id="ptel" required placeholder="Votre WhatsApp +212... (masqu&eacute;)"/>
       <input id="padr" required placeholder="Adresse exacte (masqu&eacute;e)"/>
       <label style="font-size:.85rem;display:block;margin:8px 0">
-        <input type="checkbox" required style="width:auto"> J'accepte la commission Dar3D (15% location / 3% vente)
+        <input type="checkbox" required style="width:auto"> J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">CGU (apport d'affaires 15% location / 3% vente)</a> et la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">Politique RGPD</a>.
       </label>
       <button class="btn bbook">Envoyer pour validation</button>
     </form>
@@ -130,4 +130,48 @@
     alert("Merci ! Votre bien est enregistré. Notre équipe vous contactera sur WhatsApp pour les photos/visite 3D.");
   }
 </script>
+
+<footer style="background:#111827;color:#94a3b8;text-align:center;padding:28px 5%;margin-top:50px;font-size:.85rem;">
+  <div style="margin-bottom:10px;">
+    <strong style="color:#fff;">Dar3D Maroc</strong> &mdash; Plateforme de mise en relation digitale &amp; visites virtuelles 360&deg;
+  </div>
+  <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:12px;">
+    <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'" style="color:#2dd4bf;text-decoration:none;font-weight:600;">Mentions L&eacute;gales &amp; CGU</a>
+    <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'" style="color:#2dd4bf;text-decoration:none;font-weight:600;">Politique de Confidentialit&eacute; (RGPD)</a>
+  </div>
+  <div style="font-size:.78rem;color:#64748b;">&copy; 2026 Dar3D Maroc. Tous droits r&eacute;serv&eacute;s.</div>
+</footer>
+
+<div id="mcgu" class="modal" style="align-items:flex-start;padding-top:30px;">
+  <div class="mc" style="max-width:720px;margin:auto;line-height:1.6;font-size:.9rem;color:#334155;">
+    <span class="close" onclick="cm('mcgu')">&times;</span>
+    <h2 style="margin-top:0;color:#0f172a;">Mentions L&eacute;gales &amp; Conditions G&eacute;n&eacute;rales d'Utilisation (CGU)</h2>
+    <h3>1. &Eacute;diteur de la plateforme</h3>
+    <p>La plateforme <b>Dar3D Maroc</b> est &eacute;dit&eacute;e par <b>[Votre Nom / D&eacute;nomination Sociale]</b>, domicili&eacute;(e) &agrave; <b>[Votre Adresse, France]</b>, immatricul&eacute;(e) sous le num&eacute;ro SIRET <b>[Votre Num&eacute;ro SIRET]</b>. Contact : <b>[Votre Email]</b>.</p>
+    <h3>2. R&ocirc;le d'interm&eacute;diaire technique et d'apporteur d'affaires</h3>
+    <p>Dar3D Maroc agit exclusivement en qualit&eacute; de <b>plateforme num&eacute;rique de valorisation 3D et d'apporteur d'affaires</b>. Dar3D n'exerce pas d'activit&eacute; de gestion locative, ne r&eacute;dige aucun bail ni acte de vente, et n'encaisse aucun loyer ni prix de vente pour le compte de tiers. Les contrats de location ou d'acquisition sont conclus directement entre le Propri&eacute;taire et le Client.</p>
+    <h3>3. R&eacute;mun&eacute;ration et Commission d'apport d'affaires</h3>
+    <p>L'inscription et la mise en ligne sur Dar3D sont gratuites pour les Propri&eacute;taires. En contrepartie de la mise en relation qualifi&eacute;e et des services num&eacute;riques 3D, Dar3D per&ccedil;oit une commission d'apporteur d'affaires fix&eacute;e &agrave; <b>15 % TTC</b> du montant total pour les locations saisonni&egrave;res et <b>3 % TTC</b> pour les ventes immobili&egrave;res, exigible d&egrave;s la confirmation de r&eacute;servation ou de visite qualifi&eacute;e.</p>
+    <h3>4. Clause de non-contournement</h3>
+    <p>Les coordonn&eacute;es exactes du Propri&eacute;taire sont masqu&eacute;es jusqu'&agrave; validation de la mise en relation par Dar3D. Le Propri&eacute;taire et le Client s'engagent formellement &agrave; ne pas contourner la plateforme Dar3D pour traiter directement ensemble concernant un bien pr&eacute;sent&eacute; sur le site pendant une dur&eacute;e de <b>12 mois</b> suivant la premi&egrave;re mise en relation.</p>
+    <h3>5. Responsabilit&eacute;</h3>
+    <p>Chaque Propri&eacute;taire garantit &ecirc;tre l&eacute;gitime &agrave; proposer son bien et certifie l'exactitude des informations fournies (titre foncier, disponibilit&eacute;s, tarifs). Dar3D ne saurait &ecirc;tre tenue responsable de l'ex&eacute;cution du s&eacute;jour ou de la transaction finale entre les parties.</p>
+  </div>
+</div>
+
+<div id="mrgpd" class="modal" style="align-items:flex-start;padding-top:30px;">
+  <div class="mc" style="max-width:720px;margin:auto;line-height:1.6;font-size:.9rem;color:#334155;">
+    <span class="close" onclick="cm('mrgpd')">&times;</span>
+    <h2 style="margin-top:0;color:#0f172a;">Politique de Confidentialit&eacute; (RGPD)</h2>
+    <h3>1. Donn&eacute;es collect&eacute;es</h3>
+    <p>Conform&eacute;ment au R&egrave;glement G&eacute;n&eacute;ral sur la Protection des Donn&eacute;es (RGPD - UE 2016/679), Dar3D collecte uniquement les donn&eacute;es strictement n&eacute;cessaires au traitement des demandes : nom, pr&eacute;nom, num&eacute;ro WhatsApp/t&eacute;l&eacute;phone, et adresse du bien (pour les propri&eacute;taires).</p>
+    <h3>2. Finalit&eacute; et confidentialit&eacute;</h3>
+    <p>Vos donn&eacute;es sont utilis&eacute;es exclusivement pour la gestion des visites 3D, le suivi des r&eacute;servations et la mise en relation s&eacute;curis&eacute;e. Les coordonn&eacute;es des propri&eacute;taires restent strictement confidentielles et ne sont jamais vendues ni c&eacute;d&eacute;es &agrave; des tiers.</p>
+    <h3>3. Dur&eacute;e de conservation</h3>
+    <p>Les donn&eacute;es des prospects et propri&eacute;taires sont conserv&eacute;es pendant la dur&eacute;e n&eacute;cessaire &agrave; la relation commerciale et au maximum <b>3 ans</b> apr&egrave;s le dernier contact.</p>
+    <h3>4. Vos droits (Acc&egrave;s, Rectification, Suppression)</h3>
+    <p>Vous disposez d'un droit d'acc&egrave;s, de rectification et de suppression de vos donn&eacute;es personnelles &agrave; tout moment en contactant le responsable de traitement &agrave; l'adresse : <b>[Votre Email]</b>.</p>
+  </div>
+</div>
+
 </body></html>
