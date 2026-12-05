@@ -1,4 +1,4 @@
-require('dotenv').config();
+﻿require('dotenv').config();
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
@@ -26,11 +26,47 @@ function checkAuth(req, res, next) {
   next();
 }
 
-// Public : récupérer les biens (sans les contacts secrets du propriétaire)
+// Public : récupérer uniquement les biens validés (sans les contacts secrets)
 app.get('/api/biens', (req, res) => {
   const db = readDB();
-  const publicBiens = (db.biens || []).map(({ proprioSecret, ...rest }) => rest);
+  const publicBiens = (db.biens || [])
+    .filter(b => !b.statut || b.statut === 'valide')
+    .map(({ proprioSecret, ...rest }) => rest);
   res.json(publicBiens);
+});
+
+// Public : dépôt automatique d'un bien par un propriétaire (en attente de validation)
+app.post('/api/proprio/biens', (req, res) => {
+  const db = readDB();
+  const id = 'PROP-' + Math.floor(100 + Math.random() * 900);
+  const type = req.body.type === 'vente' ? 'vente' : 'location';
+  const newBien = {
+    id,
+    titre: req.body.titre,
+    type,
+    ville: req.body.ville,
+    prix: Number(req.body.prix),
+    unite: type === 'location' ? '/ nuit' : 'FAI',
+    commissionPct: type === 'location' ? 15 : 3,
+    surface: req.body.surface || '100 m²',
+    chambres: Number(req.body.chambres) || 2,
+    description: req.body.description,
+    proprioSecret: `${req.body.proprioNom} — ${req.body.proprioTel} (${req.body.proprioAdresse || 'Adresse à confirmer'})`,
+    statut: 'en_attente',
+    createdAt: new Date().toISOString(),
+    scenes3D: [
+      {
+        id: 'vue1',
+        nom: 'Vue Principale 360°',
+        panorama: req.body.panoramaUrl || 'https://pannellum.org',
+        hotspots: []
+      }
+    ]
+  };
+  db.biens = db.biens || [];
+  db.biens.unshift(newBien);
+  writeDB(db);
+  res.json({ success: true, bien: newBien });
 });
 
 // Public : enregistrer une réservation ou demande de visite
@@ -63,7 +99,7 @@ app.get('/api/admin/data', checkAuth, (req, res) => {
   res.json(readDB());
 });
 
-// Admin : ajouter un nouveau bien
+// Admin : ajouter un nouveau bien directement validé
 app.post('/api/admin/biens', checkAuth, (req, res) => {
   const db = readDB();
   const id = 'MAR-' + Math.floor(100 + Math.random() * 900);
@@ -79,6 +115,7 @@ app.post('/api/admin/biens', checkAuth, (req, res) => {
     chambres: Number(req.body.chambres) || 2,
     description: req.body.description,
     proprioSecret: req.body.proprioSecret || 'Non renseigné',
+    statut: 'valide',
     scenes3D: [
       {
         id: 'vue1',
@@ -92,6 +129,17 @@ app.post('/api/admin/biens', checkAuth, (req, res) => {
   db.biens.unshift(newBien);
   writeDB(db);
   res.json({ success: true, bien: newBien });
+});
+
+// Admin : valider un bien déposé par un propriétaire
+app.patch('/api/admin/biens/:id/valider', checkAuth, (req, res) => {
+  const db = readDB();
+  const bien = (db.biens || []).find(b => b.id === req.params.id);
+  if (bien) {
+    bien.statut = 'valide';
+    writeDB(db);
+  }
+  res.json({ success: true });
 });
 
 // Admin : supprimer un bien
@@ -114,5 +162,5 @@ app.patch('/api/admin/leads/:id', checkAuth, (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log('✅ Plateforme Dar3D + Admin démarrée sur http://localhost:' + PORT);
+  console.log('✅ Plateforme Dar3D + Admin automatisée démarrée sur http://localhost:' + PORT);
 });
