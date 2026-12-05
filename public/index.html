@@ -56,7 +56,7 @@
 </section>
 <div class="container"><div id="grid" class="grid"></div></div>
 <div id="m3d" class="modal"><div class="mc"><span class="close" onclick="cm('m3d')">&times;</span><h2 id="t3d" style="margin:0">Visite 3D</h2><div id="tabs" class="tabs"></div><div id="pano"></div></div></div>
-<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone WhatsApp"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><label style="font-size:.8rem;color:#475569;display:block;margin:8px 0;"><input type="checkbox" required style="width:auto;"> J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">CGU</a> et la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">Politique RGPD</a>.</label><button class="btn bbook">Valider &amp; Bloquer</button></form></div></div>
+<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone ou Email"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><label style="font-size:.8rem;color:#475569;display:block;margin:8px 0;"><input type="checkbox" required style="width:auto;"> J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">CGU</a> et la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">Politique RGPD</a>.</label><div style="font-size:.78rem;color:#0f766e;font-weight:600;text-align:center;margin-bottom:6px;">🔒 Paiement 100% s&eacute;curis&eacute; par Stripe &bull; Contact d&eacute;bloqu&eacute; aussit&ocirc;t</div><button class="btn bbook">Payer l'acompte &amp; D&eacute;bloquer</button></form></div></div>
 <script>
   let all=[],cur=null,v=null;
   async function load(){const r=await fetch('/api/biens');all=await r.json();show(all)}
@@ -64,13 +64,13 @@
   function filtre(){const t=document.getElementById('ft').value,vi=document.getElementById('fv').value;show(all.filter(b=>(t=='all'||b.type==t)&&(vi=='all'||b.ville==vi)))}
   function o3d(id){const b=all.find(x=>x.id==id);document.getElementById('t3d').innerText=b.titre;document.getElementById('m3d').style.display='flex';const sc={};b.scenes3D.forEach(s=>sc[s.id]={title:s.nom,type:'equirectangular',panorama:s.panorama,hotSpots:s.hotspots});document.getElementById('tabs').innerHTML=b.scenes3D.map(s=>`<button onclick="v.loadScene('${s.id}')">&#128205; ${s.nom}</button>`).join('');if(v)v.destroy();v=pannellum.viewer('pano',{default:{firstScene:b.scenes3D[0].id,autoLoad:true},scenes:sc})}
   function ob(id){cur=all.find(x=>x.id==id);document.getElementById('bt').innerText=cur.titre;document.getElementById('nn').style.display=cur.type=='location'?'block':'none';calc();document.getElementById('mb').style.display='flex'}
-  function calc(){const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com=Math.round(tot*(cur.commissionPct/100));document.getElementById('recap').innerHTML=cur.type=='location'?`Total : ${tot} &euro;<br>&#9989; Acompte s&eacute;curis&eacute; (${cur.commissionPct}%) : <b>${com} &euro;</b><br>Solde sur place : ${tot-com} &euro;`:`Prix : ${tot.toLocaleString()} &euro;<br>&#128196; Commission s&eacute;curis&eacute;e (${cur.commissionPct}%) : <b>${com.toLocaleString()} &euro;</b>`}
+  function calc(){const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com = cur.type == 'location' ? Math.round(tot*(cur.commissionPct/100)) : 29;document.getElementById('recap').innerHTML=cur.type=='location'?`Total : ${tot} &euro;<br>&#9989; Acompte s&eacute;curis&eacute; (${cur.commissionPct}%) : <b>${com} &euro;</b><br>Solde sur place : ${tot-com} &euro;`:`Prix : ${tot.toLocaleString()} &euro;<br>&#128196; Commission s&eacute;curis&eacute;e (${cur.commissionPct}%) : <b>${com.toLocaleString()} &euro;</b>`}
   async function sub(e){
     e.preventDefault();
     const btn = e.target.querySelector('button');
     btn.innerText = 'Redirection paiement sécurisé...';
     btn.disabled = true;
-    const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com=Math.round(tot*(cur.commissionPct/100));
+    const n=parseInt(document.getElementById('nn').value)||1,tot=cur.type=='location'?cur.prix*n:cur.prix,com = cur.type == 'location' ? Math.round(tot*(cur.commissionPct/100)) : 29;
     const r = await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bienId:cur.id,bienTitre:cur.titre,type:cur.type,clientNom:document.getElementById('cn').value,clientTel:document.getElementById('ct').value,datesOuBudget:cur.type=='location'?n+' nuits':'Achat FAI',montantTotal:tot,commissionSecurisee:com})});
     const data = await r.json();
     if(data.checkoutUrl){ window.location.href = data.checkoutUrl; return; }
@@ -99,14 +99,14 @@
       </div>
       <label style="font-size:.88rem;font-weight:700;display:block;margin-top:8px;">Visite Virtuelle 3D / 360&deg; :</label>
       <select id="p_choix3d" onchange="document.getElementById('ppa').style.display = this.value === 'oui' ? 'block' : 'none'" style="width:100%;padding:11px;margin:6px 0 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
-        <option value="non">Je n'ai pas de lien 3D (j'enverrai mes photos sur WhatsApp)</option>
+        <option value="non">Je n'ai pas de lien 3D (j'enverrai mes photos par t&eacute;l&eacute;phone ou email)</option>
         <option value="oui">J'ai d&eacute;j&agrave; un lien panoramique 360&deg;</option>
       </select>
       <input id="ppa" style="display:none;" placeholder="Collez votre lien image 360&deg; (https://...)"/>
       <textarea id="pd" required placeholder="Description du bien" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></textarea>
       <hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0;">
       <input id="pnom" required placeholder="Votre Nom (masqu&eacute; au public)"/>
-      <input id="ptel" required placeholder="Votre WhatsApp +212... (masqu&eacute;)"/>
+      <input id="ptel" required placeholder="Votre T&eacute;l&eacute;phone ou Email (masqu&eacute;)"/>
       <input id="padr" required placeholder="Adresse exacte (masqu&eacute;e)"/>
       <label style="font-size:.85rem;display:block;margin:8px 0">
         <input type="checkbox" required style="width:auto"> J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">CGU (apport d'affaires 15% location / 3% vente)</a> et la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">Politique RGPD</a>.
@@ -176,7 +176,7 @@
     <span class="close" onclick="cm('mrgpd')">&times;</span>
     <h2 style="margin-top:0;color:#0f172a;">Politique de Confidentialit&eacute; (RGPD)</h2>
     <h3>1. Donn&eacute;es collect&eacute;es</h3>
-    <p>Conform&eacute;ment au R&egrave;glement G&eacute;n&eacute;ral sur la Protection des Donn&eacute;es (RGPD - UE 2016/679), Dar3D collecte uniquement les donn&eacute;es strictement n&eacute;cessaires au traitement des demandes : nom, pr&eacute;nom, num&eacute;ro WhatsApp/t&eacute;l&eacute;phone, et adresse du bien (pour les propri&eacute;taires).</p>
+    <p>Conform&eacute;ment au R&egrave;glement G&eacute;n&eacute;ral sur la Protection des Donn&eacute;es (RGPD - UE 2016/679), Dar3D collecte uniquement les donn&eacute;es strictement n&eacute;cessaires au traitement des demandes : nom, pr&eacute;nom, num&eacute;ro T&eacute;l&eacute;phone / Email/t&eacute;l&eacute;phone, et adresse du bien (pour les propri&eacute;taires).</p>
     <h3>2. Finalit&eacute; et confidentialit&eacute;</h3>
     <p>Vos donn&eacute;es sont utilis&eacute;es exclusivement pour la gestion des visites 3D, le suivi des r&eacute;servations et la mise en relation s&eacute;curis&eacute;e. Les coordonn&eacute;es des propri&eacute;taires restent strictement confidentielles et ne sont jamais vendues ni c&eacute;d&eacute;es &agrave; des tiers.</p>
     <h3>3. Dur&eacute;e de conservation</h3>
