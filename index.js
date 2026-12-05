@@ -58,7 +58,7 @@ app.post('/api/proprio/biens', (req, res) => {
       {
         id: 'vue1',
         nom: 'Vue Principale 360°',
-        panorama: req.body.panoramaUrl || 'https://pannellum.org',
+        panorama: req.body.panoramaUrl || '',
         hotspots: []
       }
     ]
@@ -120,7 +120,7 @@ app.post('/api/admin/biens', checkAuth, (req, res) => {
       {
         id: 'vue1',
         nom: 'Vue Principale 360°',
-        panorama: req.body.panoramaUrl || 'https://pannellum.org',
+        panorama: req.body.panoramaUrl || '',
         hotspots: []
       }
     ]
