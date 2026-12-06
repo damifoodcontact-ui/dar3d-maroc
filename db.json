@@ -42,6 +42,9 @@
             }
           ]
         }
+      ],
+      "photos": [
+        "https://unsplash.com"
       ]
     },
     {
@@ -62,6 +65,9 @@
           "panorama": "https://pannellum.org/images/cerro-toco-0.jpg",
           "hotspots": []
         }
+      ],
+      "photos": [
+        "https://unsplash.com"
       ]
     },
     {
@@ -82,6 +88,9 @@
           "panorama": "https://pannellum.org/images/from-tree.jpg",
           "hotspots": []
         }
+      ],
+      "photos": [
+        "https://unsplash.com"
       ]
     }
   ]
