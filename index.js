@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3001;
 const ADMIN_PASS = process.env.ADMIN_PASS || 'Dar3D2026';
 const DB_PATH = path.join(__dirname, 'db.json');
 
-app.use(express.json());
+app.use(express.json({ limit: '15mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 function readDB() {
@@ -32,7 +32,7 @@ app.get('/api/biens', (req, res) => {
   const db = readDB();
   const publicBiens = (db.biens || [])
     .filter(b => !b.statut || b.statut === 'valide')
-    .map(({ proprioSecret, ...rest }) => rest);
+    .map(({ proprioSecret, justificatifImg, ...rest }) => rest);
   res.json(publicBiens);
 });
 
@@ -52,7 +52,7 @@ app.post('/api/proprio/biens', (req, res) => {
     surface: req.body.surface || '100 m²',
     chambres: Number(req.body.chambres) || 2,
     description: req.body.description,
-    proprioSecret: `${req.body.proprioNom} — Tél/Email: ${req.body.proprioTel} — Adresse: ${req.body.proprioAdresse}`,
+    proprioSecret: `${req.body.proprioNom} — Contact: ${req.body.proprioTel} — Adresse: ${req.body.proprioAdresse} | Vérif: ${req.body.justificatifTexte || 'Photo jointe'}`, photos: req.body.photos || [], justificatifImg: req.body.justificatifImg || '',
     statut: 'valide',
     createdAt: new Date().toISOString(),
     scenes3D: [

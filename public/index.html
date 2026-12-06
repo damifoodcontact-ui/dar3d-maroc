@@ -60,7 +60,7 @@
 <script>
   let all=[],cur=null,v=null;
   async function load(){const r=await fetch('/api/biens');all=await r.json();show(all)}
-  function show(l){document.getElementById('grid').innerHTML=l.map(b=>`<div class="card"><div class="top"><span class="tag ${b.type}">${b.type}</span><h3 style="margin:10px 0 4px">${b.titre}</h3><small>&#128205; ${b.ville} &bull; ${b.surface} &bull; ${b.chambres} ch.</small></div><div class="body"><div><div class="price">${b.prix.toLocaleString()} &euro; <small style="font-size:.85rem;font-weight:400">${b.unite}</small></div><p style="font-size:.9rem;color:#475569">${b.description}</p><div class="lock">&#128274; Coordonn&eacute;es propri&eacute;taire prot&eacute;g&eacute;es jusqu'&agrave; r&eacute;servation.</div></div><div><button class="btn b3d" onclick="o3d('${b.id}')">&#129405; Visite Guid&eacute;e 3D</button><button class="btn bbook" onclick="ob('${b.id}')">&#128197; R&eacute;server / Bon de visite</button></div></div></div>`).join('')}
+  function show(l){document.getElementById('grid').innerHTML=l.map(b=>`<div class="card">${(b.photos && b.photos[0]) ? `<img src="${b.photos[0]}" style="width:100%;height:170px;object-fit:cover;display:block;" alt="${b.titre}"/>` : ""}<div class="top"><span class="tag ${b.type}">${b.type}</span><h3 style="margin:10px 0 4px">${b.titre}</h3><small>&#128205; ${b.ville} &bull; ${b.surface} &bull; ${b.chambres} ch.</small></div><div class="body"><div><div class="price">${b.prix.toLocaleString()} &euro; <small style="font-size:.85rem;font-weight:400">${b.unite}</small></div><p style="font-size:.9rem;color:#475569">${b.description}</p><div class="lock">&#128274; Coordonn&eacute;es propri&eacute;taire prot&eacute;g&eacute;es jusqu'&agrave; r&eacute;servation.</div></div><div><button class="btn b3d" onclick="o3d('${b.id}')">&#129405; Visite Guid&eacute;e 3D</button><button class="btn bbook" onclick="ob('${b.id}')">&#128197; R&eacute;server / Bon de visite</button></div></div></div>`).join('')}
   function filtre(){const t=document.getElementById('ft').value,vi=document.getElementById('fv').value;show(all.filter(b=>(t=='all'||b.type==t)&&(vi=='all'||b.ville==vi)))}
   function o3d(id){const b=all.find(x=>x.id==id);document.getElementById('t3d').innerText=b.titre;document.getElementById('m3d').style.display='flex';const sc={};b.scenes3D.forEach(s=>sc[s.id]={title:s.nom,type:'equirectangular',panorama:s.panorama,hotSpots:s.hotspots});document.getElementById('tabs').innerHTML=b.scenes3D.map(s=>`<button onclick="v.loadScene('${s.id}')">&#128205; ${s.nom}</button>`).join('');if(v)v.destroy();v=pannellum.viewer('pano',{default:{firstScene:b.scenes3D[0].id,autoLoad:true},scenes:sc})}
   function ob(id){cur=all.find(x=>x.id==id);document.getElementById('bt').innerText=cur.titre;document.getElementById('nn').style.display=cur.type=='location'?'block':'none';calc();document.getElementById('mb').style.display='flex'}
@@ -80,66 +80,146 @@
   }
   function cm(id){document.getElementById(id).style.display='none'}
   load();
-</script><div id="mp" class="modal" style="align-items:flex-start;padding-top:35px;">
-  <div class="mc" style="max-width:520px;margin:auto;">
+</script><div id="mp" class="modal" style="align-items:flex-start;padding-top:25px;">
+  <div class="mc" style="max-width:560px;margin:auto;line-height:1.45;">
     <span class="close" onclick="cm('mp')">&times;</span>
-    <h2 style="margin-top:5px;">Proposer votre bien sur Dar3D</h2>
-    <p style="font-size:.88rem;color:#475569;">Publication gratuite. Vos coordonn&eacute;es restent masqu&eacute;es au public.</p>
+    <h2 style="margin-top:4px;margin-bottom:4px;">Proposer votre bien sur Dar3D</h2>
+    <p style="font-size:.85rem;color:#475569;margin-top:0;">Publication gratuite. Vos coordonn&eacute;es restent confidentielles jusqu'&agrave; r&eacute;servation.</p>
+
+    <div style="background:#f0fdfa;border-left:4px solid #0f766e;padding:10px 12px;border-radius:8px;font-size:.82rem;color:#115e59;margin-bottom:12px;">
+      <b>Ce que couvre notre commission (15% location / 3% vente) :</b><br>
+      &bull; Cr&eacute;ation &amp; h&eacute;bergement de la visite virtuelle 3D<br>
+      &bull; Diffusion cibl&eacute;e aupr&egrave;s des clients en Europe &amp; MRE<br>
+      &bull; Paiement s&eacute;curis&eacute; &amp; filtrage des clients s&eacute;rieux
+    </div>
+
     <form onsubmit="subP(event)">
-      <input id="pt" required placeholder="Titre (ex: Villa piscine Marrakech)"/>
-      <select id="pty" style="width:100%;padding:11px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:8px">
-        <option value="location">Location Vacances (Commission 15%)</option>
-        <option value="vente">Vente Immobili&egrave;re (Commission 3%)</option>
-      </select>
-      <input id="pv" required placeholder="Ville"/>
-      <input type="number" id="pp" required placeholder="Prix (&euro;/nuit ou &euro; vente)"/>
+      <input id="pt" required placeholder="Titre de l'annonce (ex: Villa piscine Marrakech)"/>
+      
       <div style="display:flex;gap:8px;">
-        <input id="ps" placeholder="Surface (ex: 180 m2)"/>
-        <input type="number" id="pc" placeholder="Chambres" value="3"/>
+        <div style="flex:1.2;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Transaction</label>
+          <select id="pty" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #cbd5e1;border-radius:8px">
+            <option value="location">Location Vacances (15%)</option>
+            <option value="vente">Vente Immobili&egrave;re (3%)</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Ville</label>
+          <input id="pv" required placeholder="Ex: Marrakech" style="margin-top:4px;"/>
+        </div>
       </div>
-      <label style="font-size:.88rem;font-weight:700;display:block;margin-top:8px;">Visite Virtuelle 3D / 360&deg; :</label>
-      <select id="p_choix3d" onchange="document.getElementById('ppa').style.display = this.value === 'oui' ? 'block' : 'none'" style="width:100%;padding:11px;margin:6px 0 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
-        <option value="non">Je n'ai pas de lien 3D (j'enverrai mes photos par t&eacute;l&eacute;phone ou email)</option>
+
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1.2;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Prix (&euro;/nuit ou &euro;)</label>
+          <input type="number" id="pp" required placeholder="Ex: 150" style="margin-top:4px;"/>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Surface (m&sup2;)</label>
+          <input id="ps" placeholder="Surface m&sup2;" style="margin-top:4px;"/>
+        </div>
+        <div style="flex:0.8;">
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Chambres</label>
+          <input type="number" id="pc" placeholder="Chambres" min="0" style="margin-top:4px;"/>
+        </div>
+      </div>
+
+      <label style="font-size:.82rem;font-weight:700;display:block;margin-top:4px;">Visite 3D &amp; Photos du bien :</label>
+      <select id="p_choix3d" onchange="document.getElementById('ppa').style.display = this.value === 'oui' ? 'block' : 'none'" style="width:100%;padding:10px;margin:4px 0 8px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;">
+        <option value="non">Pas de lien 3D, j'envoie des photos</option>
         <option value="oui">J'ai d&eacute;j&agrave; un lien panoramique 360&deg;</option>
       </select>
-      <input id="ppa" style="display:none;" placeholder="Collez votre lien image 360&deg; (https://...)"/>
-      <textarea id="pd" required placeholder="Description du bien" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></textarea>
-      <hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0;">
-      <input id="pnom" required placeholder="Votre Nom (masqu&eacute; au public)"/>
-      <input id="ptel" required placeholder="Votre T&eacute;l&eacute;phone ou Email (masqu&eacute;)"/>
-      <input id="padr" required placeholder="Adresse exacte (masqu&eacute;e)"/>
-      <label style="font-size:.85rem;display:block;margin:8px 0">
-        <input type="checkbox" required style="width:auto"> J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">CGU (apport d'affaires 15% location / 3% vente)</a> et la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">Politique RGPD</a>.
+      <input id="ppa" style="display:none;" placeholder="Collez votre lien 360&deg; (https://...)"/>
+
+      <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:8px;margin-bottom:10px;">
+        <label style="font-size:.8rem;font-weight:700;color:#0f172a;display:block;margin-bottom:4px;">📸 Ajouter des photos du bien (max 4 photos) :</label>
+        <input type="file" id="p_photos" accept="image/*" multiple style="margin:0;padding:4px;font-size:.82rem;border:none;"/>
+      </div>
+
+      <textarea id="pd" required rows="2" placeholder="Description du bien (quartier, piscine, &eacute;quipements...)" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></textarea>
+
+      <div style="background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:8px;margin:10px 0;">
+        <label style="font-size:.8rem;font-weight:700;color:#92400e;display:block;margin-bottom:4px;">🛡️ V&eacute;rification anti-arnaque (confidentiel) :</label>
+        <input id="p_verif_txt" required placeholder="N&deg; Titre foncier, R&eacute;f. facture ou lien Drive justificatif" style="margin:4px 0 6px;background:#fff;"/>
+        <label style="font-size:.76rem;color:#78350f;display:block;">Joindre une photo du justificatif (Titre, facture ou CIN) :</label>
+        <input type="file" id="p_verif_img" accept="image/*" style="margin:2px 0 0;padding:4px;font-size:.8rem;border:none;"/>
+      </div>
+
+      <input id="pnom" required placeholder="Votre Nom &amp; Pr&eacute;nom (masqu&eacute; au public)"/>
+      <input id="ptel" required placeholder="Votre T&eacute;l&eacute;phone ou Email (masqu&eacute; au public)"/>
+      <input id="padr" required placeholder="Adresse exacte du bien (masqu&eacute;e au public)"/>
+
+      <label style="font-size:.8rem;color:#334155;display:flex;align-items:flex-start;gap:8px;margin:10px 0;cursor:pointer;">
+        <input type="checkbox" required style="width:auto;margin-top:3px;">
+        <span>J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">conditions g&eacute;n&eacute;rales (CGU)</a>, la commission de 15% (location) / 3% (vente) et le traitement de mes donn&eacute;es personnelles conform&eacute;ment &agrave; la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">politique RGPD</a>.</span>
       </label>
-      <button class="btn bbook">Envoyer pour validation</button>
+
+      <button type="submit" id="btnSubP" class="btn bbook">Envoyer mon bien v&eacute;rifi&eacute;</button>
     </form>
   </div>
 </div>
 <script>
+  function toBase64(file) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', 0.7));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   async function subP(e){
     e.preventDefault();
-    const aLien = document.getElementById("p_choix3d").value === "oui";
-    await fetch("/api/proprio/biens",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
+    const btn = document.getElementById('btnSubP');
+    btn.innerText = 'Envoi des photos et données...';
+    btn.disabled = true;
+
+    const photoFiles = Array.from(document.getElementById('p_photos').files).slice(0, 4);
+    const photosB64 = await Promise.all(photoFiles.map(f => toBase64(f)));
+
+    const verifFile = document.getElementById('p_verif_img').files[0];
+    const verifB64 = verifFile ? await toBase64(verifFile) : '';
+
+    const aLien = document.getElementById('p_choix3d').value === 'oui';
+    await fetch('/api/proprio/biens',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        titre:document.getElementById("pt").value,
-        type:document.getElementById("pty").value,
-        ville:document.getElementById("pv").value,
-        prix:document.getElementById("pp").value,
-        surface:document.getElementById("ps").value,
-        chambres:document.getElementById("pc").value,
-        panoramaUrl: aLien ? document.getElementById("ppa").value : "",
-        description:document.getElementById("pd").value,
-        proprioNom:document.getElementById("pnom").value,
-        proprioTel:document.getElementById("ptel").value,
-        proprioAdresse:document.getElementById("padr").value
+        titre:document.getElementById('pt').value,
+        type:document.getElementById('pty').value,
+        ville:document.getElementById('pv').value,
+        prix:document.getElementById('pp').value,
+        surface:document.getElementById('ps').value,
+        chambres:document.getElementById('pc').value,
+        panoramaUrl: aLien ? document.getElementById('ppa').value : '',
+        photos: photosB64,
+        justificatifTexte: document.getElementById('p_verif_txt').value,
+        justificatifImg: verifB64,
+        description:document.getElementById('pd').value,
+        proprioNom:document.getElementById('pnom').value,
+        proprioTel:document.getElementById('ptel').value,
+        proprioAdresse:document.getElementById('padr').value
       })
     });
     e.target.reset();
-    document.getElementById("ppa").style.display = "none";
-    cm("mp");
-    alert("Félicitations ! Votre bien est maintenant en ligne sur Dar3D Maroc."); load();
+    document.getElementById('ppa').style.display = 'none';
+    btn.innerText = 'Envoyer mon bien vérifié';
+    btn.disabled = false;
+    cm('mp');
+    alert('Félicitations ! Votre bien et vos justificatifs ont bien été enregistrés sur Dar3D Maroc.');
+    load();
   }
 </script>
 
