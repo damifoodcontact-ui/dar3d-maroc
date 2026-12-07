@@ -6,7 +6,7 @@ const stripe = process.env.STRIPE_SECRET_KEY ? require('stripe')(process.env.STR
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const ADMIN_PASS = process.env.ADMIN_PASS || 'Dar3D2026';
+const ADMIN_PASS = process.env.ADMIN_PASS || 'Damifood18022005';
 const DB_PATH = path.join(__dirname, 'db.json');
 
 app.use(express.json({ limit: '15mb' }));
@@ -205,3 +205,4 @@ app.patch('/api/admin/leads/:id', checkAuth, (req, res) => {
 app.listen(PORT, () => {
   console.log('✅ Dar3D 100% Automatisé (Stripe + Déblocage Auto) sur http://localhost:' + PORT);
 });
+
