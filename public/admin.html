@@ -160,6 +160,7 @@
         <td><span class="badge-ok">+${l.commissionSecurisee} €</span></td>
         <td>
           <select onchange="changerStatut('${l.id}', this.value)" style="padding:4px;font-size:0.8rem;">
+            <option ${l.statut === 'En attente paiement Stripe' ? 'selected' : ''}>En attente paiement Stripe</option>
             <option ${l.statut === 'En attente acompte' ? 'selected' : ''}>En attente acompte</option>
             <option ${l.statut === 'Acompte encaissé ✅' ? 'selected' : ''}>Acompte encaissé ✅</option>
             <option ${l.statut === 'Visite / Séjour confirmé' ? 'selected' : ''}>Visite / Séjour confirmé</option>
@@ -194,10 +195,3 @@
       chambres: Number(document.getElementById('chambres').value),
       panoramaUrl: document.getElementById('panoramaUrl').value,
       proprioSecret: document.getElementById('proprioSecret').value,
-      description: document.getElementById('description').value,
-      statut: 'valide'
-    };
-
-    const res = await fetch('/api/admin/biens', {
-      method: 'POST',
-      headers: {
