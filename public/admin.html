@@ -46,7 +46,15 @@
     <div class="stat-card" style="border-color:#d97706;"><div>Commissions Sécurisées</div><div class="stat-val" style="color:#d97706;" id="statComm">0 €</div></div>
   </div>
 
-  <div class="panel" id="panelAttente" style="display:none;border-left:4px solid #d97706"><h2>&#9203; Biens propri&eacute;taires &agrave; valider</h2><table><thead><tr><th>Bien</th><th>Prix</th><th>Contact Secret</th><th>Action</th></tr></thead><tbody id="attenteTable"></tbody></table></div><div class="grid-2">
+  <div class="panel" id="panelAttente" style="display:none;border-left:4px solid #d97706">
+    <h2>⏳ Biens propriétaires à valider</h2>
+    <table>
+      <thead><tr><th>Bien</th><th>Prix</th><th>Contact Secret</th><th>Action</th></tr></thead>
+      <tbody id="attenteTable"></tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
     <div class="panel">
       <h2>+ Ajouter un bien au Maroc</h2>
       <form onsubmit="ajouterBien(event)">
@@ -121,7 +129,23 @@
   async function chargerAdmin() {
     const res = await fetch('/api/admin/data', { headers: { 'x-admin-pass': adminPass } });
     const db = await res.json();
-    const tous = db.biens || []; const biens = tous.filter(b => !b.statut || b.statut === "valide"); const att = tous.filter(b => b.statut === "en_attente"); document.getElementById("panelAttente").style.display = att.length ? "block" : "none"; document.getElementById("attenteTable").innerHTML = att.map(b => "<tr><td><b>"+b.titre+"</b> ("+b.ville+")</td><td>"+b.prix+" &euro;</td><td>"+b.proprioSecret+"</td><td><button style=\"background:#16a34a;padding:6px 10px;margin:0 4px 0 0\" onclick=\"valB('"+b.id+"')\">Valider</button><button class=\"del\" onclick=\"supprimerBien('"+b.id+"')\">Refuser</button></td></tr>").join("");
+    const tous = db.biens || [];
+    const biens = tous.filter(b => !b.statut || b.statut === "valide");
+    const att = tous.filter(b => b.statut === "en_attente");
+
+    document.getElementById("panelAttente").style.display = att.length ? "block" : "none";
+    document.getElementById("attenteTable").innerHTML = att.map(b => `
+      <tr>
+        <td><b>${b.titre}</b> (${b.ville})</td>
+        <td>${b.prix} &euro;</td>
+        <td>${b.proprioSecret}</td>
+        <td>
+          <button style="background:#16a34a;padding:6px 10px;margin:0 4px 0 0" onclick="valB('${b.id}')">Valider</button>
+          <button class="del" onclick="supprimerBien('${b.id}')">Refuser</button>
+        </td>
+      </tr>
+    `).join("");
+
     const leads = db.leads || [];
 
     document.getElementById('statBiens').innerText = biens.length;
@@ -138,63 +162,42 @@
           <select onchange="changerStatut('${l.id}', this.value)" style="padding:4px;font-size:0.8rem;">
             <option ${l.statut === 'En attente acompte' ? 'selected' : ''}>En attente acompte</option>
             <option ${l.statut === 'Acompte encaissé ✅' ? 'selected' : ''}>Acompte encaissé ✅</option>
+            <option ${l.statut === 'Visite / Séjour confirmé' ? 'selected' : ''}>Visite / Séjour confirmé</option>
+            <option ${l.statut === 'Commission versée 💰' ? 'selected' : ''}>Commission versée 💰</option>
             <option ${l.statut === 'Annulé' ? 'selected' : ''}>Annulé</option>
           </select>
         </td>
       </tr>
-    `).join('') || '<tr><td colspan="4">Aucune demande pour le moment.</td></tr>';
+    `).join('');
 
     document.getElementById('biensTable').innerHTML = biens.map(b => `
       <tr>
-        <td><b>${b.titre}</b><br><small>${b.ville} (${b.type})</small></td>
-        <td>${b.prix.toLocaleString()} €</td>
-        <td><small style="color:#0f766e;font-weight:600;">${b.proprioSecret || 'Démo'}</small></td>
-        <td><button class="del" onclick="supprimerBien('${b.id}')">Supprimer</button></td>
+        <td><b>${b.titre}</b><br><small>${b.ville} &bull; ${b.type === 'location' ? 'Location' : 'Vente'}</small></td>
+        <td>${b.prix} €<br><small>Comm. ${b.commissionPct}%</small></td>
+        <td><small>${b.proprioSecret}</small></td>
+        <td>
+          <button class="del" onclick="supprimerBien('${b.id}')">Supprimer</button>
+        </td>
       </tr>
     `).join('');
   }
 
   async function ajouterBien(e) {
     e.preventDefault();
-    const body = {
+    const nouveauBien = {
       titre: document.getElementById('titre').value,
       type: document.getElementById('type').value,
       ville: document.getElementById('ville').value,
-      prix: document.getElementById('prix').value,
-      commissionPct: document.getElementById('commissionPct').value,
+      prix: Number(document.getElementById('prix').value),
+      commissionPct: Number(document.getElementById('commissionPct').value),
       surface: document.getElementById('surface').value,
-      chambres: document.getElementById('chambres').value,
+      chambres: Number(document.getElementById('chambres').value),
       panoramaUrl: document.getElementById('panoramaUrl').value,
       proprioSecret: document.getElementById('proprioSecret').value,
-      description: document.getElementById('description').value
+      description: document.getElementById('description').value,
+      statut: 'valide'
     };
+
     const res = await fetch('/api/admin/biens', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass },
-      body: JSON.stringify(body)
-    });
-    if (res.ok) {
-      e.target.reset();
-      chargerAdmin();
-      alert('Bien publié sur la plateforme !');
-    }
-  }
-
-  async function supprimerBien(id) {
-    if (!confirm('Supprimer ce bien ?')) return;
-    await fetch('/api/admin/biens/' + id, { method: 'DELETE', headers: { 'x-admin-pass': adminPass } });
-    chargerAdmin();
-  }
-
-  async function changerStatut(id, statut) {
-    await fetch('/api/admin/leads/' + id, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass },
-      body: JSON.stringify({ statut })
-    });
-    chargerAdmin();
-  }
-async function valB(id){await fetch("/api/admin/biens/"+id+"/valider",{method:"PATCH",headers:{"x-admin-pass":adminPass}});chargerAdmin();}</script>
-</body>
-</html>
-
+      headers: {
