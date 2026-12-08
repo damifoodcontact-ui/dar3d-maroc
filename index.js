@@ -72,7 +72,7 @@ app.post('/api/proprio/biens', async (req, res) => {
   const db = await readDB();
   const id = 'PROP-' + Math.floor(100 + Math.random() * 900);
   const type = req.body.type === 'vente' ? 'vente' : 'location';
-  const commissionPct = type === 'location' ? 15 : 3;
+  const commissionPct = 0;
 
   const newBien = {
     id,
@@ -91,7 +91,7 @@ app.post('/api/proprio/biens', async (req, res) => {
     justificatifImg: req.body.justificatifImg || '',
     statut: 'en_attente',
     createdAt: new Date().toISOString(),
-    scenes3D: [{ id: 'vue1', nom: 'Vue Principale 360°', panorama: req.body.panoramaUrl || '', hotspots: [] }]
+    scenes3D: [{ id: 'vue1', nom: 'Vue Principale 360°', panorama: req.body.panoramaUrl || (req.body.photos && req.body.photos[0]) || '', hotspots: [] }]
   };
 
   db.biens = db.biens || [];
@@ -201,7 +201,7 @@ app.post('/api/admin/biens', checkAuth, async (req, res) => {
     proprioSecret: req.body.proprioSecret || 'Non renseigné',
     statut: 'valide',
     createdAt: new Date().toISOString(),
-    scenes3D: [{ id: 'vue1', nom: 'Vue Principale 360°', panorama: req.body.panoramaUrl || '', hotspots: [] }]
+    scenes3D: [{ id: 'vue1', nom: 'Vue Principale 360°', panorama: req.body.panoramaUrl || (req.body.photos && req.body.photos[0]) || '', hotspots: [] }]
   };
   db.biens = db.biens || [];
   db.biens.unshift(newBien);
