@@ -196,9 +196,9 @@
 
       <div style="background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:8px;margin:10px 0;">
         <label style="font-size:.8rem;font-weight:700;color:#92400e;display:block;margin-bottom:4px;">🛡️ V&eacute;rification anti-arnaque (confidentiel) :</label>
-        <input id="p_verif_txt" required placeholder="N&deg; titre foncier ou facture" style="margin:4px 0 6px;background:#fff;"/>
-        <label style="font-size:.76rem;color:#78350f;display:block;">Photo du titre ou d'une facture (CIN facultative) :</label>
-        <input type="file" id="p_verif_img" accept="image/*" style="margin:2px 0 0;padding:4px;font-size:.8rem;border:none;"/>
+        
+        
+        
       </div>
 
       <input id="pnom" required placeholder="Votre Nom &amp; Pr&eacute;nom (masqu&eacute; au public)"/>
@@ -210,7 +210,11 @@
         <span>J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">conditions g&eacute;n&eacute;rales (CGU)</a>, la commission de 15 % (location) / 3 % (vente) due uniquement en cas de r&eacute;servation et le traitement de mes donn&eacute;es personnelles conform&eacute;ment &agrave; la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">politique RGPD</a>.</span>
       </label>
 
-      <button type="submit" id="btnSubP" style="display:block !important;width:100% !important;padding:14px 20px !important;margin-top:16px !important;margin-bottom:20px !important;background:#d97706 !important;color:#ffffff !important;font-size:16px !important;font-weight:700 !important;border:none !important;border-radius:10px !important;cursor:pointer !important;box-sizing:border-box !important;">Envoyer pour v&eacute;rification</button>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:.8rem;color:#334155;margin:10px 0;cursor:pointer;line-height:1.4;">
+  <input type="checkbox" id="certifLegale" required style="margin-top:3px;">
+  <span>Je certifie &ecirc;tre le propri&eacute;taire ou mandataire autoris&eacute; et disposer des autorisations l&eacute;gales requises (notamment loi 80-14 pour la location touristique).</span>
+</label>
+<button type="submit" id="btnSubP" style="display:block !important;width:100% !important;padding:14px 20px !important;margin-top:16px !important;margin-bottom:20px !important;background:#d97706 !important;color:#ffffff !important;font-size:16px !important;font-weight:700 !important;border:none !important;border-radius:10px !important;cursor:pointer !important;box-sizing:border-box !important;">Envoyer pour v&eacute;rification</button>
     </form>
   </div>
 </div>
@@ -366,6 +370,7 @@
 
 
 <style>div[style*='fixed'], div[class*='modal'], div[id*='modal'] { overflow-y: auto !important; align-items: flex-start !important; padding: 20px 0 !important; } div[style*='fixed'] > div, div[class*='modal'] > div, div[id*='modal'] > div { max-height: none !important; margin: auto !important; }</style>
+
 
 
 
