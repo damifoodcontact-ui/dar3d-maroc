@@ -53,7 +53,7 @@
   <h1>Visitez votre logement au Maroc en 3D avant de r&eacute;server</h1>
   <p>Villas, riads et appartements titr&eacute;s avec visite guid&eacute;e 360&deg; et commission s&eacute;curis&eacute;e.</p>
   <div class="box">
-    <select id="ft"><option value="all">Location &amp; Achat</option><option value="location">Location Vacances</option><option value="vente">Achat Immobilier</option></select>
+    <select id="ft"><option value="all">Location (15 %)</option><option value="location">Location (15 %)</option><option value="vente">Achat Immobilier</option></select>
     <select id="fv"><option value="all">Toutes les villes</option><option value="Marrakech">Marrakech</option><option value="Tanger">Tanger</option><option value="Agadir">Agadir</option><option value="Oujda">Oujda</option><option value="Fes">Fes</option><option value="Essaouira">Essaouira</option><option value="Casablanca">Casablanca</option><option value="Rabat">Rabat</option><option value="Chefchaouen">Chefchaouen</option><option value="Ifrane">Ifrane</option><option value="Ouarzazate">Ouarzazate</option><option value="Merzouga">Merzouga</option><option value="Dakhla">Dakhla</option><option value="Al Hoceima">Al Hoceima</option></select>
     <button onclick="filtre()">Trouver mon bien</button>
   </div>
@@ -104,8 +104,8 @@
         <div style="flex:1.2;">
           <label style="font-size:.78rem;font-weight:700;color:#475569;">Transaction</label>
           <select id="pty" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #cbd5e1;border-radius:8px">
-            <option value="location">Location Vacances (15%)</option>
-            <option value="vente">Vente Immobili&egrave;re (3%)</option>
+            <option value="location">Location (15 %)</option>
+            <option value="vente">Vente (3 %)</option>
           </select>
         </div>
         <div style="flex:1;">
@@ -124,8 +124,8 @@
           <input id="ps" placeholder="Surface m&sup2;" style="margin-top:4px;"/>
         </div>
         <div style="flex:0.8;">
-          <label style="font-size:.78rem;font-weight:700;color:#475569;">Chambres</label>
-          <input type="number" id="pc" placeholder="Chambres" min="0" style="margin-top:4px;"/>
+          <label style="font-size:.78rem;font-weight:700;color:#475569;">Ch.</label>
+          <input type="number" id="pc" placeholder="Ch." min="0" style="margin-top:4px;"/>
         </div>
       </div>
 
@@ -145,8 +145,8 @@
 
       <div style="background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:8px;margin:10px 0;">
         <label style="font-size:.8rem;font-weight:700;color:#92400e;display:block;margin-bottom:4px;">🛡️ V&eacute;rification anti-arnaque (confidentiel) :</label>
-        <input id="p_verif_txt" required placeholder="N&deg; Titre foncier, R&eacute;f. facture ou lien Drive justificatif" style="margin:4px 0 6px;background:#fff;"/>
-        <label style="font-size:.76rem;color:#78350f;display:block;">Joindre une photo du justificatif (Titre, facture ou CIN) :</label>
+        <input id="p_verif_txt" required placeholder="N&deg; titre foncier ou facture" style="margin:4px 0 6px;background:#fff;"/>
+        <label style="font-size:.76rem;color:#78350f;display:block;">Photo du titre ou d'une facture (CIN facultative) :</label>
         <input type="file" id="p_verif_img" accept="image/*" style="margin:2px 0 0;padding:4px;font-size:.8rem;border:none;"/>
       </div>
 
@@ -156,10 +156,10 @@
 
       <label style="font-size:.8rem;color:#334155;display:flex;align-items:flex-start;gap:8px;margin:10px 0;cursor:pointer;">
         <input type="checkbox" required style="width:auto;margin-top:3px;">
-        <span>J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">conditions g&eacute;n&eacute;rales (CGU)</a>, la commission de 15% (location) / 3% (vente) et le traitement de mes donn&eacute;es personnelles conform&eacute;ment &agrave; la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">politique RGPD</a>.</span>
+        <span>J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">conditions g&eacute;n&eacute;rales (CGU)</a>, la commission de 15 % (location) / 3 % (vente) due uniquement en cas de r&eacute;servation et le traitement de mes donn&eacute;es personnelles conform&eacute;ment &agrave; la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">politique RGPD</a>.</span>
       </label>
 
-      <button type="submit" id="btnSubP" class="btn bbook">Envoyer mon bien v&eacute;rifi&eacute;</button>
+      <button type="submit" id="btnSubP" class="btn bbook">Envoyer pour v&eacute;rification</button>
     </form>
   </div>
 </div>
@@ -315,4 +315,5 @@
 
 
 <style>div[style*='fixed'], div[class*='modal'], div[id*='modal'] { overflow-y: auto !important; align-items: flex-start !important; padding: 20px 0 !important; } div[style*='fixed'] > div, div[class*='modal'] > div, div[id*='modal'] > div { max-height: none !important; margin: auto !important; }</style>
+
 
