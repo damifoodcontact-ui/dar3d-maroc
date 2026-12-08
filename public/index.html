@@ -133,7 +133,7 @@
 <script>
   let all=[],cur=null,v=null;
   async function load(){const r=await fetch('/api/biens');all=await r.json();show(all)}
-  function show(l){if(!l.length){document.getElementById('grid').innerHTML='<div style="grid-column:1/-1;background:#fff;padding:40px 20px;border-radius:14px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.06);"><h2 style="margin-top:0;color:#0f172a;">Nouvelle s&eacute;lection immobili&egrave;re en cours de lancement au Maroc</h2><p style="color:#475569;max-width:540px;margin:10px auto 20px;">Vous &ecirc;tes propri&eacute;taire d&apos;une villa, d&apos;un riad ou d&apos;un appartement ? Publiez gratuitement votre bien d&egrave;s maintenant pour b&eacute;n&eacute;ficier de nos visites virtuelles 3D et de notre client&egrave;le europ&eacute;enne.</p><button onclick="document.getElementById(\'mp\').style.display=\'flex\'" style="background:#d97706;color:#fff;border:none;padding:13px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:1rem;">+ D&eacute;poser mon bien gratuitement</button></div>';return;}document.getElementById('grid').innerHTML=l.map(b=>`<div class="card">${(b.photos && b.photos[0]) ? `<img src="${b.photos[0]}" style="width:100%;height:170px;object-fit:cover;display:block;" alt="${b.titre}"/>` : ""}<div class="top"><span class="tag ${b.type}">${b.type}</span><h3 style="margin:10px 0 4px">${b.titre}</h3><small>&#128205; ${b.ville} &bull; ${b.surface} &bull; ${b.chambres} ch.</small></div><div class="body"><div><div class="price">${b.prix.toLocaleString()} &euro; <small style="font-size:.85rem;font-weight:400">${b.unite}</small></div><p style="font-size:.9rem;color:#475569">${b.description}</p><div class="lock">&#128274; Coordonn&eacute;es propri&eacute;taire prot&eacute;g&eacute;es jusqu'&agrave; r&eacute;servation.</div></div><div><button class="btn b3d" onclick="o3d('${b.id}')">&#129405; Visite Guid&eacute;e 3D</button><button class="btn bbook" onclick="ob('${b.id}')">&#128197; R&eacute;server / Bon de visite</button></div></div></div>`).join('')}
+  function show(l){if(!l.length){document.getElementById('grid').innerHTML='<div style="grid-column:1/-1;background:#fff;padding:40px 20px;border-radius:14px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.06);"><h2 style="margin-top:0;color:#0f172a;">Nouvelle s&eacute;lection immobili&egrave;re en cours de lancement au Maroc</h2><p style="color:#475569;max-width:540px;margin:10px auto 20px;">Vous &ecirc;tes propri&eacute;taire d&apos;une villa, d&apos;un riad ou d&apos;un appartement ? Publiez gratuitement votre bien d&egrave;s maintenant pour b&eacute;n&eacute;ficier de nos visites virtuelles 3D et de notre client&egrave;le europ&eacute;enne.</p><button onclick="document.getElementById(\'mp\').style.display=\'flex\'" style="background:#d97706;color:#fff;border:none;padding:13px 22px;border-radius:8px;font-weight:700;cursor:pointer;font-size:1rem;">+ D&eacute;poser mon bien gratuitement</button></div>';return;}document.getElementById('grid').innerHTML=l.map(b=>`<div class="card">${(b.photos && b.photos[0]) ? `<img src="${b.photos[0]}" style="width:100%;height:170px;object-fit:cover;display:block;" alt="${b.titre}"/>` : ""}<div class="top"><span class="tag ${b.type}">${b.type}</span><h3 style="margin:10px 0 4px">${b.titre}</h3><small>&#128205; ${b.ville} &bull; ${b.surface} &bull; ${b.chambres} ch.</small></div><div class="body"><div><div class="price">${b.prix.toLocaleString()} &euro; <small style="font-size:.85rem;font-weight:400">${b.unite}</small></div><p style="font-size:.9rem;color:#475569">${b.description}</p><div class="lock">&#128274; Coordonn&eacute;es propri&eacute;taire prot&eacute;g&eacute;es jusqu'&agrave; r&eacute;servation.</div></div><div><button class="btn b3d" onclick="o3d('${b.id}')">&#129405; Visite Guid&eacute;e 3D</button><button class="btn bbook" onclick="ob('${b.id}')">&#128197; Contacter / Demander des infos</button></div></div></div>`).join('')}
   function filtre(){const t=document.getElementById('ft').value,vi=document.getElementById('fv').value;show(all.filter(b=>(t=='all'||b.type==t)&&(vi=='all'||b.ville==vi)))}
   function o3d(id){const b=all.find(x=>x.id==id);document.getElementById('t3d').innerText=b.titre;document.getElementById('m3d').style.display='flex';const sc={};b.scenes3D.forEach(s=>sc[s.id]={title:s.nom,type:'equirectangular',panorama:s.panorama,hotSpots:s.hotspots});document.getElementById('tabs').innerHTML=b.scenes3D.map(s=>`<button onclick="v.loadScene('${s.id}')">&#128205; ${s.nom}</button>`).join('');if(v)v.destroy();v=pannellum.viewer('pano',{default:{firstScene:b.scenes3D[0].id,autoLoad:true},scenes:sc})}
   function ob(id){cur=all.find(x=>x.id==id);document.getElementById('bt').innerText=cur.titre;document.getElementById('nn').style.display=cur.type=='location'?'block':'none';calc();document.getElementById('mb').style.display='flex'}
@@ -166,9 +166,9 @@
       <div id="encadreCommissionFinal" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin:10px 0 14px;font-size:.84rem;color:#1e293b;text-align:left;">
   <strong style="color:#0f172a;display:block;margin-bottom:6px;">Comment &ccedil;a marche (0 % de commission sur vos r&eacute;servations) :</strong>
   <ul style="margin:0;padding-left:18px;line-height:1.55;">
-    <li><strong>1. D&eacute;posez vos photos :</strong> galerie photos HD automatique, ou visite virtuelle navigable 360&deg; avec vos photos panoramiques</li>
-    <li><strong>2. Lancement 100 % gratuit jusqu'au 1er janvier 2027 :</strong> aucun paiement automatique sans votre accord pr&eacute;alable</li>
-    <li><strong>3. Ensuite (sans engagement) :</strong> abonnement vitrine d&egrave;s <strong>15 &euro;/mois</strong> (1 bien) ou <strong>49 &euro;/mois</strong> (agence jusqu'&agrave; 10 biens), ou cr&eacute;ation de visite 3D sur devis</li>
+    <li><strong>1. D&eacute;posez vos photos (jusqu'&agrave; 15) :</strong> galerie photos automatique, ou visite virtuelle navigable 360&deg; avec vos photos panoramiques</li>
+    <li><strong>2. 3 mois 100 % gratuits d&egrave;s votre inscription :</strong> aucun paiement automatique ; sans abonnement &agrave; la fin des 3 mois, votre annonce est simplement masqu&eacute;e sans frais</li>
+    <li><strong>3. Ensuite (sans engagement) :</strong> <strong>15 &euro; ou 160 DH / mois</strong> (1 bien) ou <strong>49 &euro; ou 530 DH / mois</strong> (agence jusqu'&agrave; 10 biens) &mdash; r&eacute;siliation libre &agrave; tout moment par simple message WhatsApp ou e-mail</li>
   </ul>
 </div>
 <input id="pt" required placeholder="Titre de l'annonce (ex: Villa piscine Marrakech)"/>
@@ -210,7 +210,7 @@
       <input id="ppa" style="display:none;" placeholder="Collez votre lien 360&deg; (https://...)"/>
 
       <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:8px;margin-bottom:10px;">
-        <label style="font-size:.8rem;font-weight:700;color:#0f172a;display:block;margin-bottom:4px;">📸 Ajouter des photos du bien (max 4 photos) :</label>
+        <label style="font-size:.8rem;font-weight:700;color:#0f172a;display:block;margin-bottom:4px;">📸 Ajouter des photos du bien (max 15 photos) :</label>
         <input type="file" id="p_photos" accept="image/*" multiple style="margin:0;padding:4px;font-size:.82rem;border:none;"/>
       </div>
 
@@ -229,7 +229,7 @@
 
 <label class="consent-row">
   <input type="checkbox" id="consentCgu" required>
-  <span>J'accepte les conditions g&eacute;n&eacute;rales (CGU), le fonctionnement en vitrine (0 % de commission, gratuit jusqu'au 1er janvier 2027 puis abonnement sans engagement sur accord) et le traitement de mes donn&eacute;es selon la politique de confidentialit&eacute;.</span>
+  <span>J'accepte les conditions g&eacute;n&eacute;rales (CGU), l'offre vitrine (3 mois gratuits puis abonnement sans engagement r&eacute;siliable par WhatsApp/e-mail, 0 % de commission) et le traitement de mes donn&eacute;es selon la politique de confidentialit&eacute;.</span>
 </label>
 
 <label class="consent-row">
@@ -267,7 +267,7 @@
     btn.innerText = 'Envoi des photos et données...';
     btn.disabled = true;
 
-    const photoFiles = Array.from(document.getElementById('p_photos').files).slice(0, 4);
+    const photoFiles = Array.from(document.getElementById('p_photos').files).slice(0, 15);
     const photosB64 = await Promise.all(photoFiles.map(f => toBase64(f)));
 
     const verifFile = document.getElementById('p_verif_img').files[0];
@@ -392,6 +392,7 @@
 
 
 <style>div[style*='fixed'], div[class*='modal'], div[id*='modal'] { overflow-y: auto !important; align-items: flex-start !important; padding: 20px 0 !important; } div[style*='fixed'] > div, div[class*='modal'] > div, div[id*='modal'] > div { max-height: none !important; margin: auto !important; }</style>
+
 
 
 
