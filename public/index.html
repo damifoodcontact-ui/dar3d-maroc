@@ -129,7 +129,7 @@
 </section>
 <div class="container"><div id="grid" class="grid"></div></div>
 <div id="m3d" class="modal"><div class="mc"><span class="close" onclick="cm('m3d')">&times;</span><h2 id="t3d" style="margin:0">Visite 3D</h2><div id="tabs" class="tabs"></div><div id="pano"></div></div></div>
-<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone ou Email"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><div style="font-size:.78rem;color:#0f766e;font-weight:600;text-align:center;margin-bottom:6px;">🔒 Mise en relation avec des clients, avec v&eacute;rification de leur demande &bull; Contact d&eacute;bloqu&eacute; aussit&ocirc;t</div><button class="btn bbook">Payer l'acompte &amp; D&eacute;bloquer</button></form></div></div>
+<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone ou Email"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><div style="font-size:.78rem;color:#0f766e;font-weight:600;text-align:center;margin-bottom:6px;">🔒 Mise en relation avec des clients&bull; Contact d&eacute;bloqu&eacute; aussit&ocirc;t</div><button class="btn bbook">Payer l'acompte &amp; D&eacute;bloquer</button></form></div></div>
 <script>
   let all=[],cur=null,v=null;
   async function load(){const r=await fetch('/api/biens');all=await r.json();show(all)}
@@ -164,11 +164,19 @@ Publication gratuite. Commission uniquement si une r&eacute;servation aboutit.</
       <b>Ce que couvre notre commission (15% location / 3% vente) :</b><br>
       &bull; Cr&eacute;ation &amp; h&eacute;bergement de la visite virtuelle 3D<br>
       &bull; Mise en avant de votre bien aupr&egrave;s des voyageurs et des MRE<br>
-      &bull; Mise en relation avec des clients, avec v&eacute;rification de leur demande &amp; Mise en relation avec des clients, avec v&eacute;rification de leur demande
+      &bull; Mise en relation avec des clients
     </div>
 
     <form onsubmit="subP(event)">
-      <input id="pt" required placeholder="Titre de l'annonce (ex: Villa piscine Marrakech)"/>
+      <div id="encadreCommissionFinal" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin:10px 0 14px;font-size:.84rem;color:#1e293b;text-align:left;">
+  <strong style="color:#0f172a;display:block;margin-bottom:6px;">Notre commission (15 % sur les locations), due uniquement si une r&eacute;servation aboutit :</strong>
+  <ul style="margin:0;padding-left:18px;line-height:1.55;">
+    <li>Cr&eacute;ation et h&eacute;bergement de la visite virtuelle 3D</li>
+    <li>Mise en avant de votre bien aupr&egrave;s des voyageurs</li>
+    <li>Mise en relation avec des clients</li>
+  </ul>
+</div>
+<input id="pt" required placeholder="Titre de l'annonce (ex: Villa piscine Marrakech)"/>
       
       <div style="display:flex;gap:8px;">
         <div style="flex:1.2;">
@@ -233,7 +241,7 @@ Publication gratuite. Commission uniquement si une r&eacute;servation aboutit.</
   <input type="checkbox" id="certifLegale" required>
   <span>Je certifie &ecirc;tre le propri&eacute;taire ou mandataire autoris&eacute; et disposer des autorisations l&eacute;gales requises (notamment la loi 80-14 pour la location touristique).</span>
 </label>
-<button type="submit" id="btnSubP" style="display:block !important;width:100% !important;padding:14px 20px !important;margin-top:16px !important;background:#d97706 !important;color:#ffffff !important;font-size:16px !important;font-weight:700 !important;border:none !important;border-radius:10px !important;cursor:pointer !important;text-align:center !important;box-sizing:border-box !important;">Envoyer pour v&eacute;rification</button>
+<button type="submit" id="btnSubP" style="display:block !important;width:100% !important;padding:15px 20px !important;margin-top:18px !important;margin-bottom:10px !important;background-color:#d97706 !important;background:#d97706 !important;color:#ffffff !important;font-size:16px !important;font-weight:700 !important;border:none !important;border-radius:10px !important;cursor:pointer !important;text-align:center !important;box-shadow:0 4px 12px rgba(217,119,6,0.35) !important;appearance:none !important;-webkit-appearance:none !important;">Envoyer pour v&eacute;rification</button>
     </form>
   </div>
 </div>
@@ -389,6 +397,7 @@ Publication gratuite. Commission uniquement si une r&eacute;servation aboutit.</
 
 
 <style>div[style*='fixed'], div[class*='modal'], div[id*='modal'] { overflow-y: auto !important; align-items: flex-start !important; padding: 20px 0 !important; } div[style*='fixed'] > div, div[class*='modal'] > div, div[id*='modal'] > div { max-height: none !important; margin: auto !important; }</style>
+
 
 
 
