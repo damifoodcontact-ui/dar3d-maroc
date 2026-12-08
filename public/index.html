@@ -60,7 +60,7 @@
 </section>
 <div class="container"><div id="grid" class="grid"></div></div>
 <div id="m3d" class="modal"><div class="mc"><span class="close" onclick="cm('m3d')">&times;</span><h2 id="t3d" style="margin:0">Visite 3D</h2><div id="tabs" class="tabs"></div><div id="pano"></div></div></div>
-<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone ou Email"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><label style="font-size:.8rem;color:#475569;display:block;margin:8px 0;"><input type="checkbox" required style="width:auto;"> J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">CGU</a> et la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">Politique RGPD</a>.</label><div style="font-size:.78rem;color:#0f766e;font-weight:600;text-align:center;margin-bottom:6px;">🔒 Paiement 100% s&eacute;curis&eacute; par Stripe &bull; Contact d&eacute;bloqu&eacute; aussit&ocirc;t</div><button class="btn bbook">Payer l'acompte &amp; D&eacute;bloquer</button></form></div></div>
+<div id="mb" class="modal"><div class="mc" style="max-width:480px"><span class="close" onclick="cm('mb')">&times;</span><h2 id="bt" style="margin-top:0">R&eacute;server</h2><form onsubmit="sub(event)"><input id="cn" required placeholder="Nom &amp; Pr&eacute;nom"/><input id="ct" required placeholder="T&eacute;l&eacute;phone ou Email"/><input type="number" id="nn" value="7" min="1" onchange="calc()"/><div id="recap" class="recap"></div><label style="font-size:.8rem;color:#475569;display:block;margin:8px 0;"><input type="checkbox" required style="width:auto;"> J'accepte les <a href="#" onclick="event.preventDefault();document.getElementById('mcgu').style.display='flex'">CGU</a> et la <a href="#" onclick="event.preventDefault();document.getElementById('mrgpd').style.display='flex'">Politique RGPD</a>.</label><div style="font-size:.78rem;color:#0f766e;font-weight:600;text-align:center;margin-bottom:6px;">🔒 Mise en relation avec des clients, avec v&eacute;rification de leur demande &bull; Contact d&eacute;bloqu&eacute; aussit&ocirc;t</div><button class="btn bbook">Payer l'acompte &amp; D&eacute;bloquer</button></form></div></div>
 <script>
   let all=[],cur=null,v=null;
   async function load(){const r=await fetch('/api/biens');all=await r.json();show(all)}
@@ -94,7 +94,7 @@
       <b>Ce que couvre notre commission (15% location / 3% vente) :</b><br>
       &bull; Cr&eacute;ation &amp; h&eacute;bergement de la visite virtuelle 3D<br>
       &bull; Diffusion cibl&eacute;e aupr&egrave;s des clients en Europe &amp; MRE<br>
-      &bull; Paiement s&eacute;curis&eacute; &amp; filtrage des clients s&eacute;rieux
+      &bull; Mise en relation avec des clients, avec v&eacute;rification de leur demande &amp; filtrage des clients s&eacute;rieux
     </div>
 
     <form onsubmit="subP(event)">
@@ -315,3 +315,4 @@
 
 
 <style>div[style*='fixed'], div[class*='modal'], div[id*='modal'] { overflow-y: auto !important; align-items: flex-start !important; padding: 20px 0 !important; } div[style*='fixed'] > div, div[class*='modal'] > div, div[id*='modal'] > div { max-height: none !important; margin: auto !important; }</style>
+
