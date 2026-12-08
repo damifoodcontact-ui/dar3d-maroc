@@ -122,7 +122,7 @@
   <h1>Visitez votre bien au Maroc en 3D, avant de vous d&eacute;placer.</h1>
   <p>Villas, riads et appartements en visite virtuelle 360&deg;, pour r&eacute;server ou acheter l'esprit tranquille.</p>
   <div class="box">
-    <select id="ft"><option value="all">Location</option><option value="location">Location</option><option value="vente">Achat Immobilier</option></select>
+    <select id="ft"><option value="all">Location</option><option value="location">Location</option></select>
     <select id="fv"><option value="all">Toutes les villes</option><option value="Marrakech">Marrakech</option><option value="Tanger">Tanger</option><option value="Agadir">Agadir</option><option value="Oujda">Oujda</option><option value="Fes">Fes</option><option value="Essaouira">Essaouira</option><option value="Casablanca">Casablanca</option><option value="Rabat">Rabat</option><option value="Chefchaouen">Chefchaouen</option><option value="Ifrane">Ifrane</option><option value="Ouarzazate">Ouarzazate</option><option value="Merzouga">Merzouga</option><option value="Dakhla">Dakhla</option><option value="Al Hoceima">Al Hoceima</option></select>
     <button onclick="filtre()">Trouver mon bien</button>
   </div>
@@ -158,17 +158,17 @@
     <span class="close" onclick="cm('mp')">&times;</span>
     <h2 style="margin-top:4px;margin-bottom:4px;">Proposer votre bien sur Dar3D</h2>
     <p style="font-size:.85rem;color:#475569;margin-top:0;"><p style="font-size:.82rem;color:#d97706;font-weight:600;margin:0 0 8px;">Plateforme en phase de lancement : les annonces sont publi&eacute;es apr&egrave;s validation manuelle.</p>
-0 % de commission sur vos r&eacute;servations et ventes. D&eacute;posez simplement vos photos : notre syst&egrave;me g&eacute;n&egrave;re automatiquement votre visite virtuelle 3D.</p>
+0 % de commission sur vos r&eacute;servations. D&eacute;posez vos photos : notre syst&egrave;me cr&eacute;e votre fiche et une galerie photos. Avec des photos panoramiques 360&deg;, il g&eacute;n&egrave;re une visite virtuelle navigable.</p>
 
     
 
     <form onsubmit="subP(event)">
       <div id="encadreCommissionFinal" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin:10px 0 14px;font-size:.84rem;color:#1e293b;text-align:left;">
-  <strong style="color:#0f172a;display:block;margin-bottom:6px;">Comment &ccedil;a marche (0 % de commission sur vos r&eacute;servations et ventes) :</strong>
+  <strong style="color:#0f172a;display:block;margin-bottom:6px;">Comment &ccedil;a marche (0 % de commission sur vos r&eacute;servations) :</strong>
   <ul style="margin:0;padding-left:18px;line-height:1.55;">
-    <li><strong>1. D&eacute;posez vos photos :</strong> classiques ou panoramiques (smartphone)</li>
-    <li><strong>2. G&eacute;n&eacute;ration automatique :</strong> cr&eacute;ation de votre fiche et visite virtuelle 3D</li>
-    <li><strong>3. Vitrine permanente :</strong> <strong>100 % gratuit pendant le lancement</strong>, puis abonnement sans engagement (<strong>15 &euro;/mois</strong> pour 1 bien ou <strong>49 &euro;/mois</strong> pour les agences jusqu'&agrave; 10 biens)</li>
+    <li><strong>1. D&eacute;posez vos photos :</strong> galerie photos HD automatique, ou visite virtuelle navigable 360&deg; avec vos photos panoramiques</li>
+    <li><strong>2. Lancement 100 % gratuit jusqu'au 1er janvier 2027 :</strong> aucun paiement automatique sans votre accord pr&eacute;alable</li>
+    <li><strong>3. Ensuite (sans engagement) :</strong> abonnement vitrine d&egrave;s <strong>15 &euro;/mois</strong> (1 bien) ou <strong>49 &euro;/mois</strong> (agence jusqu'&agrave; 10 biens), ou cr&eacute;ation de visite 3D sur devis</li>
   </ul>
 </div>
 <input id="pt" required placeholder="Titre de l'annonce (ex: Villa piscine Marrakech)"/>
@@ -178,7 +178,7 @@
           <label style="font-size:.78rem;font-weight:700;color:#475569;">Transaction</label>
           <select id="pty" style="width:100%;padding:10px;margin:4px 0 10px;border:1px solid #cbd5e1;border-radius:8px">
             <option value="location">Location</option>
-            <option value="vente">Vente</option>
+            
           </select>
         </div>
         <div style="flex:1;">
@@ -229,7 +229,7 @@
 
 <label class="consent-row">
   <input type="checkbox" id="consentCgu" required>
-  <span>J'accepte les conditions g&eacute;n&eacute;rales (CGU), le fonctionnement en vitrine (0 % de commission sur les r&eacute;servations) et le traitement de mes donn&eacute;es selon la politique de confidentialit&eacute;.</span>
+  <span>J'accepte les conditions g&eacute;n&eacute;rales (CGU), le fonctionnement en vitrine (0 % de commission, gratuit jusqu'au 1er janvier 2027 puis abonnement sans engagement sur accord) et le traitement de mes donn&eacute;es selon la politique de confidentialit&eacute;.</span>
 </label>
 
 <label class="consent-row">
@@ -392,6 +392,7 @@
 
 
 <style>div[style*='fixed'], div[class*='modal'], div[id*='modal'] { overflow-y: auto !important; align-items: flex-start !important; padding: 20px 0 !important; } div[style*='fixed'] > div, div[class*='modal'] > div, div[id*='modal'] > div { max-height: none !important; margin: auto !important; }</style>
+
 
 
 
