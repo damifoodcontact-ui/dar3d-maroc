@@ -46,7 +46,7 @@
     <div class="stat-card" style="border-color:#d97706;"><div>Commissions Sécurisées</div><div class="stat-val" style="color:#d97706;" id="statComm">0 €</div></div>
   </div>
 
-  <div class="panel" id="panelAttente" style="display:none;border-left:4px solid #d97706"><h2>&#9203; Biens propri&eacute;taires &agrave; valider</h2><table><thead><tr><th>Bien</th><th>Prix</th><th>Contact Secret</th><th>Action</th></tr></thead><tbody id="attenteTable"></tbody></table></div><div class="grid-2">
+  <div class="panel" id="panelAttente" style="display:none;border-left:4px solid #d97706"><h2>&#9203; Biens propri&eacute;taires &agrave; valider</h2><table><thead><tr><th>Bien</th><th>Prix</th><th>Contact propriétaire (privé)</th><th>Action</th></tr></thead><tbody id="attenteTable"></tbody></table></div><div class="grid-2">
     <div class="panel">
       <h2>+ Ajouter un bien au Maroc</h2>
       <form onsubmit="ajouterBien(event)">
@@ -69,8 +69,8 @@
           <input type="number" id="chambres" placeholder="Chambres" value="3"/>
         </div>
         <label>Lien Image Panoramique 360° (URL)</label>
-        <input id="panoramaUrl" placeholder="Laissez vide pour image 360 par défaut"/>
-        <label>Contact & Adresse Secrète Propriétaire / Conciergerie</label>
+        <input id="panoramaUrl" placeholder="Laissez vide si la visite 3D est bientôt disponible"/>
+        <label>Contact propriétaire (privé)</label>
         <input id="proprioSecret" required placeholder="Ex: Conciergerie Atlas +212 6 00 00 00 00"/>
         <label>Description commerciale</label>
         <textarea id="description" rows="2" required placeholder="Points forts du bien..."></textarea>
@@ -197,4 +197,5 @@
 async function valB(id){await fetch("/api/admin/biens/"+id+"/valider",{method:"PATCH",headers:{"x-admin-pass":adminPass}});chargerAdmin();}</script>
 </body>
 </html>
+
 
